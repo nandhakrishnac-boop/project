@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI | Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="script.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i data-lucide="brain-circuit"></i></div>
+            <span>Career<span class="purple">AI</span></span>
+        </div>
+
+        <div class="menu-label">WORKSPACE</div>
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="analyzer">
+                <i data-lucide="file-search"></i> Resume Analyzer
+            </a>
+            <a href="#" class="nav-link" data-page="career">
+                <i data-lucide="target"></i> Career Guidance
+            </a>
+            <a href="#" class="nav-link" data-page="interview">
+                <i data-lucide="messages-square"></i> Mock Interview
+            </a>
+            <a href="#" class="nav-link" data-page="assistant">
+                <i data-lucide="bot"></i> AI Assistant
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <i data-lucide="sparkles"></i>
+                <h3>Unlock your potential</h3>
+                <p>Your AI career companion is ready.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">NK</div>
+                <div>
+                    <strong>Student User</strong>
+                    <small>Free Account</small>
+                </div>
+                <i data-lucide="settings" class="settings-icon"></i>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / <span id="page-name">Dashboard</span></div>
+                <h2 id="page-heading">Dashboard</h2>
+            </div>
+            <div class="top-actions">
+                <span class="status"><span></span> AI Online</span>
+                <button class="icon-btn" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                </button>
+                <div class="avatar">NK</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL CAREER COPILOT</p>
+                    <h1>Build your future with <span>AI.</span></h1>
+                    <p>Analyze your resume, discover opportunities and prepare for your dream job.</p>
+                    <button class="primary-btn" onclick="showPage('analyzer')">
+                        Analyze My Resume <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+                <div class="welcome-art">
+                    <i data-lucide="brain-circuit"></i>
+                    <span class="orbit orbit-one"></span>
+                    <span class="orbit orbit-two"></span>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your career progress at a glance.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top"><span>Resume Score</span><i data-lucide="file-check"></i></div>
+                    <h2 id="overview-score">--<small>/100</small></h2>
+                    <p>Analyze your resume to get a score</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Job Matches</span><i data-lucide="briefcase-business"></i></div>
+                    <h2 id="overview-matches">--</h2>
+                    <p>Based on your resume</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Skills Identified</span><i data-lucide="zap"></i></div>
+                    <h2 id="overview-skills">--</h2>
+                    <p>Skills detected from resume</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span>Career Readiness</span><i data-lucide="trending-up"></i></div>
+                    <h2 id="overview-ready">--</h2>
+                    <p>Complete your first analysis</p>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Start improving your career today.</p>
+                        </div>
+                    </div>
+                    <div class="action-list">
+                        <button onclick="showPage('analyzer')" class="action-item">
+                            <div class="action-icon purple-bg"><i data-lucide="file-up"></i></div>
+                            <div><strong>Upload Resume</strong><small>Get an AI-powered resume analysis</small></div>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                        <button onclick="showPage('career')" class="action-item">
+                            <div class="action-icon blue-bg"><i data-lucide="route"></i></div>
+                            <div><strong>Explore Career Paths</strong><small>Discover jobs matching your skills</small></div>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                        <button onclick="showPage('interview')" class="action-item">
+                            <div class="action-icon green-bg"><i data-lucide="mic"></i></div>
+                            <div><strong>Practice Interview</strong><small>Prepare for your next interview</small></div>
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div><h3>Career Tips</h3><p>Small improvements matter.</p></div>
+                        <i data-lucide="lightbulb" class="purple-text"></i>
+                    </div>
+                    <div class="tip-box">
+                        <span>01</span>
+                        <div><strong>Highlight achievements</strong><p>Use measurable results in your resume projects.</p></div>
+                    </div>
+                    <div class="tip-box">
+                        <span>02</span>
+                        <div><strong>Customize your resume</strong><p>Match relevant skills to each job description.</p></div>
+                    </div>
+                    <div class="tip-box">
+                        <span>03</span>
+                        <div><strong>Keep learning</strong><p>Build practical projects to demonstrate your skills.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME ANALYZER -->
+        <section class="page" id="analyzer">
+            <div class="page-intro">
+                <p class="eyebrow">AI POWERED ANALYSIS</p>
+                <h1>Resume Analyzer</h1>
+                <p>Upload your resume and discover how to improve your job opportunities.</p>
+            </div>
+
+            <div class="panel upload-panel">
+                <div class="upload-content">
+                    <div class="upload-icon"><i data-lucide="cloud-upload"></i></div>
+                    <h2>Upload your resume</h2>
+                    <p>Drag and drop your file here or browse your device.</p>
+
+                    <label class="upload-zone" id="drop-zone">
+                        <input type="file" id="resume-file" accept=".pdf,.docx">
+                        <i data-lucide="file-up"></i>
+                        <strong>Choose your resume</strong>
+                        <span>PDF or DOCX · Maximum 5 MB</span>
+                    </label>
+
+                    <p id="file-name" class="file-name"></p>
+
+                    <button class="primary-btn analyze-btn" id="analyze-btn">
+                        <i data-lucide="sparkles"></i> Analyze Resume
+                    </button>
+                    <p class="privacy-note"><i data-lucide="shield-check"></i> Your resume is used for analysis only.</p>
+                </div>
+            </div>
+
+            <div class="panel result-panel hidden" id="result-panel">
+                <div class="panel-heading">
+                    <div><h3>Analysis Results</h3><p>Demo preview of the analysis interface.</p></div>
+                    <span class="status">Completed</span>
+                </div>
+                <div class="score-display">
+                    <div class="score-circle" id="score-circle">
+                        <div><strong id="score-number">0</strong><small>/100</small></div>
+                    </div>
+                    <div>
+                        <h2>Resume Score</h2>
+                        <p id="score-message">Your resume analysis is ready.</p>
+                    </div>
+                </div>
+                <div class="result-grid">
+                    <div class="result-box"><span>Skills detected</span><strong id="skill-result">0</strong></div>
+                    <div class="result-box"><span>Suggestions</span><strong id="suggestion-result">0</strong></div>
+                </div>
+                <h3>Detected skills</h3>
+                <div class="skill-tags" id="skill-tags"></div>
+                <p class="demo-note">This is a frontend demonstration. Actual AI analysis will be connected in a later phase.</p>
+            </div>
+        </section>
+
+        <!-- CAREER GUIDANCE -->
+        <section class="page" id="career">
+            <div class="page-intro">
+                <p class="eyebrow">YOUR NEXT OPPORTUNITY</p>
+                <h1>Career Guidance</h1>
+                <p>Explore possible career paths and skills to develop.</p>
+            </div>
+            <div class="career-grid">
+                <div class="career-card"><i data-lucide="code-2"></i><h3>Python Developer</h3><p>Python · Flask · APIs · SQL</p><span>Suggested career</span></div>
+                <div class="career-card"><i data-lucide="brain-circuit"></i><h3>AI / ML Engineer</h3><p>Python · ML · LLM · Data Science</p><span>Suggested career</span></div>
+                <div class="career-card"><i data-lucide="globe"></i><h3>Full Stack Developer</h3><p>HTML · CSS · JavaScript · Backend</p><span>Suggested career</span></div>
+                <div class="career-card"><i data-lucide="database"></i><h3>Data Analyst</h3><p>SQL · Python · Excel · Power BI</p><span>Suggested career</span></div>
+            </div>
+            <p class="demo-note">These are example career paths. Personalized recommendations will come from the LLM integration.</p>
+        </section>
+
+        <!-- MOCK INTERVIEW -->
+        <section class="page" id="interview">
+            <div class="page-intro">
+                <p class="eyebrow">PRACTICE MAKES PERFECT</p>
+                <h1>AI Mock Interview</h1>
+                <p>Prepare for technical and HR interviews.</p>
+            </div>
+            <div class="panel interview-panel">
+                <div class="upload-icon"><i data-lucide="messages-square"></i></div>
+                <h2>Ready for your interview?</h2>
+                <p>Practice answering questions and build your confidence.</p>
+                <select id="interview-type">
+                    <option value="Technical">Technical Interview</option>
+                    <option value="HR">HR Interview</option>
+                    <option value="Python">Python Developer Interview</option>
+                    <option value="AI">AI / ML Interview</option>
+                </select>
+                <button class="primary-btn" onclick="startInterview()">Start Practice</button>
+                <div id="interview-question" class="question-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section class="page" id="assistant">
+            <div class="page-intro">
+                <p class="eyebrow">YOUR AI CAREER COMPANION</p>
+                <h1>Career Assistant</h1>
+                <p>Ask questions about resumes, jobs, skills and interviews.</p>
+            </div>
+            <div class="panel chat-panel">
+                <div class="chat-header">
+                    <div class="avatar bot-avatar"><i data-lucide="bot"></i></div>
+                    <div><strong>CareerAI Assistant</strong><small><span class="online-dot"></span> Ready to help</small></div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot-message">Hello! 👋 I'm your AI Career Assistant. How can I help you build your career today?</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chat-input" placeholder="Ask me anything about your career...">
+                    <button id="send-btn" aria-label="Send message"><i data-lucide="send"></i></button>
+                </div>
+                <p class="demo-note">Frontend demo: chatbot responses are examples until the LLM backend is connected.</p>
+            </div>
+        </section>
+
+        <footer>© 2026 CareerAI · AI Resume Analyzer & Career Assistant</footer>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
